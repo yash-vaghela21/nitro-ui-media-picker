@@ -1,9 +1,24 @@
 name: Harness (Android)
 
+# Docs, the benchmark and other workflows cannot change the on-device result, so they skip this run.
 on:
   push:
     branches: [main]
+    paths: &harness-paths
+      - 'packages/nitro-ui-media-picker/src/**'
+      - 'packages/nitro-ui-media-picker/ios/**'
+      - 'packages/nitro-ui-media-picker/android/**'
+      - 'packages/nitro-ui-media-picker/nitrogen/**'
+      - 'packages/nitro-ui-media-picker/package.json'
+      - 'packages/nitro-ui-media-picker/nitro.json'
+      - 'packages/nitro-ui-media-picker/Package.swift'
+      - 'apps/example/**'
+      - 'package.json'
+      - 'bun.lock'
+      - 'bunfig.toml'
+      - '.github/workflows/test-harness-android.yml'
   pull_request:
+    paths: *harness-paths
   workflow_dispatch:
 
 permissions:
