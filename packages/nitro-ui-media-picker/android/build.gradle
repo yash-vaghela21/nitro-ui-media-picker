@@ -1,0 +1,6 @@
+// NitroUI applies this file to the app's runtime project, which compiles this package's Kotlin sources.
+dependencies {
+  // PickVisualMediaRequest ordered selection and the Play services photo picker backport.
+  implementation("androidx.activity:activity-ktx:1.13.0")
+  implementation("androidx.exifinterface:exifinterface:1.4.2")
+}

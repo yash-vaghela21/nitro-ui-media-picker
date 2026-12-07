@@ -1,0 +1,9 @@
+node_modules
+nitrogen
+.nitro
+android
+ios
+apps/benchmark
+release
+bun.lock
+*.md

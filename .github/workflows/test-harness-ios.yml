@@ -1,0 +1,41 @@
+name: Harness (iOS)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  harness:
+    name: iOS simulator
+    runs-on: xcode-27
+    timeout-minutes: 100
+    defaults:
+      run:
+        working-directory: apps/example
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - name: Install the workspace (links the example to the package source)
+        working-directory: .
+        run: bun install --frozen-lockfile
+      - name: Boot an iPhone simulator and run the harness
+        run: |
+          device=$(xcrun simctl list devices available --json | jq -er '
+            [.devices | to_entries[] | select(.key | contains(".iOS-")) |
+             .value[] | select(.name | startswith("iPhone"))][0].udid')
+          xcrun simctl bootstatus "$device" -b
+          bun run test:ios --device "$device"

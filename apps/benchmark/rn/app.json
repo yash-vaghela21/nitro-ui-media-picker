@@ -1,0 +1,11 @@
+{
+  "expo": {
+    "name": "pickerbench",
+    "slug": "pickerbench",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "ios": { "bundleIdentifier": "com.bench.pickerbench" },
+    "android": { "package": "com.bench.pickerbench" },
+    "plugins": [["expo-image-picker", { "photosPermission": false, "cameraPermission": false, "microphonePermission": false }]]
+  }
+}

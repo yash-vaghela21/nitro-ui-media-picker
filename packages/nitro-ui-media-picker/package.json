@@ -1,0 +1,82 @@
+{
+  "name": "nitro-ui-media-picker",
+  "version": "0.1.0",
+  "description": "Pick photos and videos, or capture them with the camera, in NitroUI apps on iOS and Android.",
+  "keywords": [
+    "nitro",
+    "nitro-ui",
+    "nitroui",
+    "nitro-modules",
+    "media-picker",
+    "video-picker",
+    "image-picker",
+    "photo-picker",
+    "camera",
+    "ios",
+    "android"
+  ],
+  "author": "Yash Waghela",
+  "license": "MIT",
+  "homepage": "https://github.com/yash-vaghela21/nitro-ui-media-picker#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yash-vaghela21/nitro-ui-media-picker.git",
+    "directory": "packages/nitro-ui-media-picker"
+  },
+  "bugs": {
+    "url": "https://github.com/yash-vaghela21/nitro-ui-media-picker/issues"
+  },
+  "nitroUI": {
+    "android": {
+      "activityInitializer": "com.margelo.nitro.imagepicker.ImagePickerActivityInitializer"
+    }
+  },
+  "type": "module",
+  "module": "src/index.ts",
+  "types": "src/index.ts",
+  "imports": {
+    "#nitro/*": "./nitrogen/generated/shared/javascript/*.cjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "!src/__tests__",
+    "bin",
+    "ios",
+    "android",
+    "!android/.gradle",
+    "!android/build",
+    "!android/.cxx",
+    "nitrogen/generated",
+    "Package.swift",
+    "nitro.json",
+    "README.md",
+    "COMPATIBILITY.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "bin": {
+    "nitro-ui-media-picker": "./bin/cli.js"
+  },
+  "scripts": {
+    "specs": "bun run --bun nitrogen",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "nitro-core": "1.0.0-alpha.nightly.137.gd4793c40b8b8"
+  },
+  "devDependencies": {
+    "nitrogen": "1.0.0-alpha.nightly.137.gd4793c40b8b8",
+    "typescript": "^5.8.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

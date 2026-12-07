@@ -1,0 +1,18 @@
+node_modules/
+.build/
+.swiftpm/
+.nitro/
+.DS_Store
+
+# Local benchmark and native build output
+apps/benchmark/rn/node_modules/
+apps/benchmark/rn/android/
+apps/benchmark/rn/ios/
+build/
+*.log
+.gradle/
+.cxx/
+
+# Local notes and editor settings
+release/
+.vscode/

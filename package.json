@@ -1,0 +1,40 @@
+{
+  "name": "nitro-ui-media-picker-workspace",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/example"
+  ],
+  "scripts": {
+    "specs": "bun run --cwd packages/nitro-ui-media-picker specs",
+    "typecheck": "bun run --cwd packages/nitro-ui-media-picker typecheck",
+    "test": "bun run --cwd packages/nitro-ui-media-picker test",
+    "example:ios": "bun run --cwd apps/example ios",
+    "example:android": "bun run --cwd apps/example android",
+    "test:ios": "bun run --cwd apps/example test:ios",
+    "test:android": "bun run --cwd apps/example test:android",
+    "lint": "eslint . --fix",
+    "lint:check": "eslint .",
+    "format": "prettier --write \"packages/*/{src,bin}/**/*.{ts,tsx,js}\" \"apps/example/{src,__tests__}/**/*.{ts,tsx}\" \"*.mjs\" \"scripts/**/*.mjs\"",
+    "format:check": "prettier --check \"packages/*/{src,bin}/**/*.{ts,tsx,js}\" \"apps/example/{src,__tests__}/**/*.{ts,tsx}\" \"*.mjs\" \"scripts/**/*.mjs\"",
+    "check:package": "node scripts/check-package.mjs"
+  },
+  "packageManager": "bun@1.4.5",
+  "devDependencies": {
+    "@eslint/js": "^9.39.4",
+    "eslint": "^9.39.4",
+    "eslint-config-prettier": "^10.1.8",
+    "globals": "^17.15.0",
+    "prettier": "^3.8.3",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.74.0"
+  },
+  "prettier": {
+    "quoteProps": "consistent",
+    "singleQuote": true,
+    "tabWidth": 2,
+    "trailingComma": "es5",
+    "useTabs": false,
+    "semi": false
+  }
+}

@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  package:
+    name: Package checks
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - run: bun install --frozen-lockfile
+      - name: Generated bindings are up to date
+        run: |
+          bun run specs
+          git diff --exit-code -- packages/nitro-ui-media-picker/nitrogen/generated
+      - run: bun run typecheck
+      - run: bun run test
+      - name: Package contents
+        run: bun run check:package
+
+  lint:
+    name: Lint (ESLint, Prettier)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - run: bun install --frozen-lockfile
+      - run: bun run lint:check
+      - run: bun run format:check
+
+  example:
+    name: Example typecheck
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - name: Install the workspace (runs nitro-ui prepare for the example)
+        run: bun install --frozen-lockfile
+      - working-directory: apps/example
+        run: bun run typecheck
