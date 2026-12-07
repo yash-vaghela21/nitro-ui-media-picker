@@ -1,6 +1,6 @@
 # nitro-ui-media-picker
 
-[![npm](https://img.shields.io/npm/v/nitro-ui-media-picker?cacheSeconds=3600)](https://www.npmjs.com/package/nitro-ui-media-picker)
+[![npm](https://img.shields.io/npm/v/nitro-ui-media-picker)](https://www.npmjs.com/package/nitro-ui-media-picker)
 [![CI](https://github.com/yash-vaghela21/nitro-ui-media-picker/actions/workflows/ci.yml/badge.svg)](https://github.com/yash-vaghela21/nitro-ui-media-picker/actions/workflows/ci.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/yash-vaghela21/nitro-ui-media-picker/blob/main/LICENSE)
 

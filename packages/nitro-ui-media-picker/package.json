@@ -62,7 +62,7 @@
     "LICENSE"
   ],
   "bin": {
-    "nitro-ui-media-picker": "./bin/cli.js"
+    "nitro-ui-media-picker": "bin/cli.js"
   },
   "scripts": {
     "specs": "bun run --bun nitrogen",
