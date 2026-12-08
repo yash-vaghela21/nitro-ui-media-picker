@@ -38,6 +38,8 @@ The camera is whichever camera app the user has installed. `camera: 'front'` and
 
 Automated on-device tests (`apps/example/__tests__`, 22 tests covering processing, options and errors) and manual end-to-end runs of every flow below.
 
+The on-device tests pass on NitroUI 0.3.0 and 0.4.0. The example app uses 0.4.0.
+
 | Device | OS | Picker shown | Result |
 | --- | --- | --- | --- |
 | iPhone 16 Pro (physical) | iOS 27.2.1 | System photo picker, system camera | Pass |
