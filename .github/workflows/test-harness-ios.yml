@@ -41,38 +41,16 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      # The simulator takes about 4 minutes to boot, so it boots while the app builds.
-      - name: Start booting an iPhone simulator
-        run: |
-          device=$(xcrun simctl list devices available --json | jq -er '
-            [.devices | to_entries[] | select(.key | contains(".iOS-")) |
-             .value[] | select(.name | startswith("iPhone"))][0].udid')
-          xcrun simctl boot "$device"
-          echo "DEVICE=$device" >> "$GITHUB_ENV"
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.5
       - name: Install the workspace (links the example to the package source)
         working-directory: .
         run: bun install --frozen-lockfile
-      # Xcode's compilation cache is keyed by file contents, so it survives the fresh checkout and install
-      # that give every source a new timestamp. A cached build folder would be rebuilt from scratch.
-      # A build-only run targets the generic simulator, which would also compile x86_64; the runner is arm64.
-      - name: Turn on the Xcode compilation cache
-        id: xcode
+      - name: Boot an iPhone simulator and run the harness
         run: |
-          printf 'ARCHS = arm64\nCOMPILATION_CACHE_ENABLE_CACHING = YES\nCOMPILATION_CACHE_CAS_PATH = %s\n' \
-            "$RUNNER_TEMP/xcode-cas" > "$RUNNER_TEMP/compilation-cache.xcconfig"
-          echo "XCODE_XCCONFIG_FILE=$RUNNER_TEMP/compilation-cache.xcconfig" >> "$GITHUB_ENV"
-          echo "version=$(xcodebuild -version | tail -1 | awk '{print $NF}')" >> "$GITHUB_OUTPUT"
-      - uses: actions/cache@v6
-        with:
-          path: ${{ runner.temp }}/xcode-cas
-          key: ios-compilation-cache-${{ steps.xcode.outputs.version }}-${{ hashFiles('bun.lock') }}
-          restore-keys: ios-compilation-cache-${{ steps.xcode.outputs.version }}-
-      - name: Build the example
-        run: bun run ios --build-only
-      - name: Run the harness
-        run: |
-          xcrun simctl bootstatus "$DEVICE" -b
-          bun run test:ios --device "$DEVICE" --skip-build
+          device=$(xcrun simctl list devices available --json | jq -er '
+            [.devices | to_entries[] | select(.key | contains(".iOS-")) |
+             .value[] | select(.name | startswith("iPhone"))][0].udid')
+          xcrun simctl bootstatus "$device" -b
+          bun run test:ios --device "$device"
