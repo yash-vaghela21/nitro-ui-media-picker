@@ -78,7 +78,7 @@ Opens the system photo picker.
 | `maxWidth`, `maxHeight` | `number` | none | Scale images down to fit, keeping the aspect ratio. Never scales up |
 | `quality` | `number` | `0.8` | 0 to 1, when an image is re-encoded |
 | `format` | `'original' \| 'jpeg' \| 'png' \| 'heic'` | `'original'` | `original` keeps the file untouched unless it must be resized. On Android, `heic` writes JPEG |
-| `includeExif` | `boolean` | `false` | Return EXIF, TIFF and GPS metadata, and keep it in re-encoded files. Without it, re-encoded files carry no location |
+| `includeExif` | `boolean` | `false` | Return EXIF, TIFF and GPS metadata, and keep it in re-encoded files. Without it, re-encoded files carry no location. Both platforms return `Orientation`, `{Exif}`, `{TIFF}` and `{GPS}` when present; iOS also returns Apple-only groups such as `{MakerApple}` |
 
 ### `captureMedia(options?): Promise<PickResult>`
 
@@ -88,7 +88,7 @@ Opens the camera to take one photo or record one video.
 | --- | --- | --- | --- |
 | `kind` | `'image' \| 'video'` | `'image'` | |
 | `camera` | `'back' \| 'front'` | `'back'` | Android camera apps may ignore it |
-| `maxDuration` | `number` | none | Longest video, in seconds |
+| `maxDuration` | `number` | none | Longest video, in seconds. Some Android camera apps ignore it, so check `asset.duration` when the length matters |
 | `maxWidth`, `maxHeight`, `quality`, `format`, `includeExif` | | | As for `pickMedia` |
 
 On Android the camera app needs no permission, unless your app declares `android.permission.CAMERA` itself. Then Android requires it to be granted first, and `captureMedia` asks for it.
