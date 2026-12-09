@@ -20,15 +20,7 @@ See [COMPATIBILITY.md](https://github.com/yash-vaghela21/nitro-ui-media-picker/b
 bun add nitro-ui-media-picker
 ```
 
-Add the package to `modules` in your app's `app.json`:
-
-```json
-{
-  "modules": ["node_modules/nitro-ui-media-picker"]
-}
-```
-
-Then let the package edit your native projects:
+Let the package edit your native projects:
 
 ```sh
 bunx nitro-ui-media-picker setup
