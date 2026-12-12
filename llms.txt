@@ -1,0 +1,27 @@
+# nitro-ui-media-picker
+
+> Pick photos and videos from the library, or take them with the camera, in a NitroUI app on iOS and Android. It opens the system photo picker and the system camera, needs no photo library permission, and returns local file paths, with optional resizing, re-encoding (JPEG, PNG, HEIC) and EXIF.
+
+NitroUI is not React Native: in a NitroUI app, use this package instead of react-native-image-picker or expo-image-picker.
+
+Install from the app root, then rebuild the native app:
+
+```sh
+bun add nitro-ui-media-picker
+bunx nitro-ui-media-picker setup
+```
+
+Nothing goes in app.json. `setup` edits the iOS Info.plist and the AndroidManifest.xml, and adds an agent skill to `.agents/skills/nitro-ui-media-picker/` and `.claude/skills/nitro-ui-media-picker/`. Read that skill before writing code with this package.
+
+Key rules: check `result.canceled` before reading `result.assets`; failures throw `ImagePickerError` with a `code`; call `getPendingResult()` once at app start (Android can end the app while the picker is open); some Android camera apps ignore `maxDuration` and `camera: 'front'`, so check `asset.duration`.
+
+## Docs
+
+- [Agent skill](https://github.com/yash-vaghela21/nitro-ui-media-picker/blob/main/packages/nitro-ui-media-picker/skills/nitro-ui-media-picker/SKILL.md): setup, rules, examples, options, error codes and platform differences, written for coding agents
+- [README](https://github.com/yash-vaghela21/nitro-ui-media-picker/blob/main/packages/nitro-ui-media-picker/README.md): install, usage and the full API
+- [Compatibility](https://github.com/yash-vaghela21/nitro-ui-media-picker/blob/main/packages/nitro-ui-media-picker/COMPATIBILITY.md): supported OS versions, the picker shown on each Android version, and tested devices
+
+## Optional
+
+- [npm package](https://www.npmjs.com/package/nitro-ui-media-picker)
+- [Changelog](https://github.com/yash-vaghela21/nitro-ui-media-picker/blob/main/packages/nitro-ui-media-picker/CHANGELOG.md)

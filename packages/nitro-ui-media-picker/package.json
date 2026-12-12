@@ -48,6 +48,7 @@
     "src",
     "!src/__tests__",
     "bin",
+    "skills",
     "ios",
     "android",
     "!android/.gradle",

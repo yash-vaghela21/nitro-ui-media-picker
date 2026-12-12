@@ -33,8 +33,10 @@ bunx nitro-ui-media-picker setup
 | `android/app/src/main/AndroidManifest.xml` | Declares the Play services photo picker backport | Installs the photo picker on Android versions that have none |
 | `android/app/src/main/AndroidManifest.xml` | Declares `CaptureFileProvider` | Lets the camera app write the capture into the app's cache folder |
 | `ios/<App>/Info.plist` | Adds `NSCameraUsageDescription` and `NSMicrophoneUsageDescription` | iOS ends an app that opens the camera without them |
+| `.agents/skills/nitro-ui-media-picker/SKILL.md`, `.claude/skills/nitro-ui-media-picker/SKILL.md` | Adds the package's agent skill, and replaces a copy from another version | Coding agents (Codex, Antigravity, Cursor, Gemini CLI, Copilot, Claude Code) learn how to use the package |
+| `AGENTS.md`, if the app has one | Adds one line pointing to the skill | Agents that read AGENTS.md find the skill |
 
-Edit the two iOS strings to describe what your app does with the camera. Rebuild the app after running `setup`. Run `bunx nitro-ui-media-picker setup --check` in CI to fail the build when a step is missing.
+Edit the two iOS strings to describe what your app does with the camera. Rebuild the app after running `setup`. Pass `--no-agents` to leave the agent files alone. Run `bunx nitro-ui-media-picker setup --check` in CI to fail the build when a step is missing.
 
 ## Usage
 

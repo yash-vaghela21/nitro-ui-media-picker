@@ -1,15 +1,23 @@
 #!/usr/bin/env node
-import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { join, resolve } from 'node:path'
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { dirname, join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { planAgentFiles } from './agent-setup.js'
 import { addAndroidEntries, addIosUsageDescriptions } from './native-setup.js'
 
-function usage() {
-  console.log(`Usage: nitro-ui-media-picker setup [--check] [--root <app directory>]
+const SKILL_PATH = fileURLToPath(
+  new URL('../skills/nitro-ui-media-picker/SKILL.md', import.meta.url)
+)
 
-  setup     Declares the photo picker activity and camera provider in android/app/src/main/AndroidManifest.xml,
-            and adds the camera and microphone usage descriptions to the iOS Info.plist.
-  --check   Changes nothing; exits with status 1 when setup is still needed.
-  --root    The NitroUI app directory. Defaults to the current directory.`)
+function usage() {
+  console.log(`Usage: nitro-ui-media-picker setup [--check] [--no-agents] [--root <app directory>]
+
+  setup        Declares the photo picker activity and camera provider in android/app/src/main/AndroidManifest.xml,
+               and adds the camera and microphone usage descriptions to the iOS Info.plist.
+               Also adds the agent skill to .agents/skills and .claude/skills, and points AGENTS.md to it.
+  --check      Changes nothing; exits with status 1 when setup is still needed.
+  --no-agents  Leaves the agent skill and AGENTS.md alone.
+  --root       The NitroUI app directory. Defaults to the current directory.`)
 }
 
 function run(argv) {
@@ -19,6 +27,7 @@ function run(argv) {
     return command === undefined || command === '--help' ? 0 : 2
   }
   const check = rest.includes('--check')
+  const agents = !rest.includes('--no-agents')
   const rootIndex = rest.indexOf('--root')
   const root = resolve(
     rootIndex === -1 ? process.cwd() : (rest[rootIndex + 1] ?? '.')
@@ -50,9 +59,11 @@ function run(argv) {
     )
     return 1
   }
+  const nativeEdits = new Set(edits)
+  if (agents) edits.push(...planAgentFiles(root, readFileSync(SKILL_PATH, 'utf8')))
   const pending = edits.filter((edit) => edit.changes.length > 0)
   if (pending.length === 0) {
-    console.log('nitro-ui-media-picker: the native projects are set up.')
+    console.log('nitro-ui-media-picker: the app is set up.')
     return 0
   }
   if (check) {
@@ -65,11 +76,13 @@ function run(argv) {
     return 1
   }
   for (const edit of pending) {
+    mkdirSync(dirname(edit.path), { recursive: true })
     writeFileSync(edit.path, edit.contents)
     for (const change of edit.changes)
       console.log(`nitro-ui-media-picker: ${change} in ${edit.path}`)
   }
-  console.log('Rebuild the app to apply the changes.')
+  if (pending.some((edit) => nativeEdits.has(edit)))
+    console.log('Rebuild the app to apply the changes.')
   return 0
 }
 
