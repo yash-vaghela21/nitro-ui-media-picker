@@ -5,17 +5,17 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <NitroImagePicker/private/JHybridImagePickerSpec.hpp>
+#include <NitroMediaPicker/private/JHybridImagePickerSpec.hpp>
 #include <NitroModules/JNIConverter+Primitives.hpp>
 #include <NitroModules/JSIConverter+JNIPrimitives.hpp>
-#include <NitroImagePicker/private/JNativePickResult.hpp>
+#include <NitroMediaPicker/private/JNativePickResult.hpp>
 #include <NitroModules/JNIConverter+Promise.hpp>
 #include <NitroModules/JSIConverter+JTypedPromise.hpp>
 #include <NitroModules/JNIConverter+Optional.hpp>
 #include <NitroModules/JSIConverter+JOptional.hpp>
-#include <NitroImagePicker/private/JNativePickedAsset.hpp>
-#include <NitroImagePicker/private/JNativePickOptions.hpp>
-#include <NitroImagePicker/private/JNativeCaptureOptions.hpp>
+#include <NitroMediaPicker/private/JNativePickedAsset.hpp>
+#include <NitroMediaPicker/private/JNativePickOptions.hpp>
+#include <NitroMediaPicker/private/JNativeCaptureOptions.hpp>
 #include <NitroModules/ArrayBuffer.hpp>
 #include <NitroModules/JNIConverter+ArrayBuffer.hpp>
 #include <NitroModules/JSIConverter+JArrayBuffer.hpp>
@@ -24,7 +24,7 @@
 #include <memory>
 #include <NitroModules/JNIConverter+HybridObject.hpp>
 
-namespace margelo::nitro::imagepicker {
+namespace margelo::nitro::mediapicker {
 
   JHybridImagePickerSpec::~JHybridImagePickerSpec() = default;
 
@@ -121,4 +121,4 @@ namespace margelo::nitro::imagepicker {
     return __result;
   }
 
-} // namespace margelo::nitro::imagepicker
+} // namespace margelo::nitro::mediapicker

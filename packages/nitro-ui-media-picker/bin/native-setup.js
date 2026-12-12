@@ -1,7 +1,10 @@
 // Edits for the app's native projects. NitroUI compiles a module's Kotlin sources but does not merge
 // its AndroidManifest.xml, so the entries the picker needs are declared in the app's manifest.
 const BACKPORT_SERVICE = 'com.google.android.gms.metadata.ModuleDependencies'
-const CAPTURE_PROVIDER = 'com.margelo.nitro.imagepicker.CaptureFileProvider'
+const CAPTURE_PROVIDER = 'com.margelo.nitro.mediapicker.CaptureFileProvider'
+// The provider's class before 0.2.0, when the native module shared its name with nitro-ui-image-picker.
+const OLD_CAPTURE_PROVIDER = 'com.margelo.nitro.imagepicker.CaptureFileProvider'
+const CAPTURE_AUTHORITY = 'nitro-ui-media-picker.capture'
 
 // Asks Google Play services to install the photo picker on Android 4.4 to 10, where the system has none.
 const BACKPORT_XML = `    <!-- Added by nitro-ui-media-picker: installs the photo picker on Android versions without one. -->
@@ -19,7 +22,7 @@ const BACKPORT_XML = `    <!-- Added by nitro-ui-media-picker: installs the phot
 const PROVIDER_XML = `    <!-- Added by nitro-ui-media-picker: receives photos and videos from the camera app. -->
     <provider
       android:name="${CAPTURE_PROVIDER}"
-      android:authorities="\${applicationId}.nitro-ui-media-picker.capture"
+      android:authorities="\${applicationId}.${CAPTURE_AUTHORITY}"
       android:exported="false"
       android:grantUriPermissions="true" />`
 
@@ -36,6 +39,12 @@ export function addAndroidEntries(manifest) {
     )
     changes.push('added the tools namespace')
   }
+  // Rename only the provider that carries this package's authority, never another package's.
+  next = next.replace(/<provider\b[^>]*>/g, (element) => {
+    if (!element.includes(OLD_CAPTURE_PROVIDER) || !element.includes(CAPTURE_AUTHORITY)) return element
+    changes.push('renamed the camera capture provider to its new class')
+    return element.replace(OLD_CAPTURE_PROVIDER, CAPTURE_PROVIDER)
+  })
   const additions = []
   if (!next.includes(BACKPORT_SERVICE)) {
     additions.push(BACKPORT_XML)

@@ -5,10 +5,10 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <NitroImagePicker/private/JNativePickResult.hpp>
+#include <NitroMediaPicker/private/JNativePickResult.hpp>
 #include <NitroModules/JNIConverter+Primitives.hpp>
 #include <NitroModules/JSIConverter+JNIPrimitives.hpp>
-#include <NitroImagePicker/private/JNativePickedAsset.hpp>
+#include <NitroMediaPicker/private/JNativePickedAsset.hpp>
 #include <NitroModules/JNIConverter+Array.hpp>
 #include <NitroModules/JSIConverter+JArrayClass.hpp>
 #include <NitroModules/PropNameIDCache.hpp>
@@ -16,23 +16,23 @@
 
 namespace margelo::nitro {
 
-  jni::local_ref<margelo::nitro::imagepicker::JNativePickResult> JSIConverter<jni::local_ref<margelo::nitro::imagepicker::JNativePickResult>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  jni::local_ref<margelo::nitro::mediapicker::JNativePickResult> JSIConverter<jni::local_ref<margelo::nitro::mediapicker::JNativePickResult>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     auto object = value.asObject(runtime);
-    return margelo::nitro::imagepicker::JNativePickResult::create(JSIConverter<jboolean>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "canceled"))), JSIConverter<jni::local_ref<jni::JArrayClass<margelo::nitro::imagepicker::JNativePickedAsset>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "assets"))));
+    return margelo::nitro::mediapicker::JNativePickResult::create(JSIConverter<jboolean>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "canceled"))), JSIConverter<jni::local_ref<jni::JArrayClass<margelo::nitro::mediapicker::JNativePickedAsset>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "assets"))));
   }
 
-  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::imagepicker::JNativePickResult>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::imagepicker::JNativePickResult> value) {
+  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::mediapicker::JNativePickResult>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::mediapicker::JNativePickResult> value) {
     jsi::Object object(runtime);
     object.setProperty(runtime, PropNameIDCache::get(runtime, "canceled"), JSIConverter<jboolean>::toJSI(runtime, value->getCanceled()));
-    object.setProperty(runtime, PropNameIDCache::get(runtime, "assets"), JSIConverter<jni::local_ref<jni::JArrayClass<margelo::nitro::imagepicker::JNativePickedAsset>>>::toJSI(runtime, value->getAssets()));
+    object.setProperty(runtime, PropNameIDCache::get(runtime, "assets"), JSIConverter<jni::local_ref<jni::JArrayClass<margelo::nitro::mediapicker::JNativePickedAsset>>>::toJSI(runtime, value->getAssets()));
     return object;
   }
 
-  bool JSIConverter<jni::local_ref<margelo::nitro::imagepicker::JNativePickResult>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<jni::local_ref<margelo::nitro::mediapicker::JNativePickResult>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isObject()) return false;
     auto object = value.getObject(runtime);
     if (!isPlainObject(runtime, object)) return false;
-    return JSIConverter<jboolean>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "canceled"))) && JSIConverter<jni::local_ref<jni::JArrayClass<margelo::nitro::imagepicker::JNativePickedAsset>>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "assets")));
+    return JSIConverter<jboolean>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "canceled"))) && JSIConverter<jni::local_ref<jni::JArrayClass<margelo::nitro::mediapicker::JNativePickedAsset>>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "assets")));
   }
 
 } // namespace margelo::nitro

@@ -5,8 +5,8 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <NitroImagePicker/private/NativeCameraDevice-Swift.hpp>
-#include <NitroImagePicker/private/NitroImagePicker-Swift-Cxx-Umbrella.hpp>
+#include <NitroMediaPicker/private/NativeCameraDevice-Swift.hpp>
+#include <NitroMediaPicker/private/NitroMediaPicker-Swift-Cxx-Umbrella.hpp>
 #include <NitroModules/NitroDefines.hpp>
 #include <NitroModules/NitroHash.hpp>
 #include <NitroModules/NumberUtils.hpp>
@@ -14,17 +14,17 @@
 
 namespace margelo::nitro {
 
-  ::NitroImagePicker::NativeCameraDevice JSIConverter<::NitroImagePicker::NativeCameraDevice>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  ::NitroMediaPicker::NativeCameraDevice JSIConverter<::NitroMediaPicker::NativeCameraDevice>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     const auto string = value.asString(runtime).utf8(runtime);
     switch (hashString(string)) {
-      case hashString("back"): return ::NitroImagePicker::NativeCameraDevice::fromRawValue(0);
-      case hashString("front"): return ::NitroImagePicker::NativeCameraDevice::fromRawValue(1);
+      case hashString("back"): return ::NitroMediaPicker::NativeCameraDevice::fromRawValue(0);
+      case hashString("front"): return ::NitroMediaPicker::NativeCameraDevice::fromRawValue(1);
       default: [[unlikely]]
         throw std::invalid_argument("Cannot convert \"" + string + "\" to enum NativeCameraDevice - invalid value!");
     }
   }
 
-  jsi::Value JSIConverter<::NitroImagePicker::NativeCameraDevice>::toJSI(jsi::Runtime& runtime, const ::NitroImagePicker::NativeCameraDevice& value) {
+  jsi::Value JSIConverter<::NitroMediaPicker::NativeCameraDevice>::toJSI(jsi::Runtime& runtime, const ::NitroMediaPicker::NativeCameraDevice& value) {
     switch (value.getRawValue()) {
       case 0: return createJSIString<"back">(runtime);
       case 1: return createJSIString<"front">(runtime);
@@ -33,7 +33,7 @@ namespace margelo::nitro {
     }
   }
 
-  bool JSIConverter<::NitroImagePicker::NativeCameraDevice>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<::NitroMediaPicker::NativeCameraDevice>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isString()) return false;
     const auto string = value.getString(runtime).utf8(runtime);
     switch (hashString(string)) {

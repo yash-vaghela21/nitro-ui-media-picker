@@ -5,22 +5,22 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <NitroImagePicker/private/JNativeCameraDevice.hpp>
+#include <NitroMediaPicker/private/JNativeCameraDevice.hpp>
 #include <NitroModules/NitroHash.hpp>
 #include <NitroModules/NumberUtils.hpp>
 #include <NitroModules/JSIString.hpp>
 
 namespace margelo::nitro {
 
-  jni::local_ref<margelo::nitro::imagepicker::JNativeCameraDevice> JSIConverter<jni::local_ref<margelo::nitro::imagepicker::JNativeCameraDevice>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
-    return margelo::nitro::imagepicker::JNativeCameraDevice::fromValue(valueFromJSI(runtime, value));
+  jni::local_ref<margelo::nitro::mediapicker::JNativeCameraDevice> JSIConverter<jni::local_ref<margelo::nitro::mediapicker::JNativeCameraDevice>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+    return margelo::nitro::mediapicker::JNativeCameraDevice::fromValue(valueFromJSI(runtime, value));
   }
 
-  jni::alias_ref<margelo::nitro::imagepicker::JNativeCameraDevice> JSIConverter<jni::alias_ref<margelo::nitro::imagepicker::JNativeCameraDevice>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
-    return margelo::nitro::imagepicker::JNativeCameraDevice::borrowedFromValue(valueFromJSI(runtime, value));
+  jni::alias_ref<margelo::nitro::mediapicker::JNativeCameraDevice> JSIConverter<jni::alias_ref<margelo::nitro::mediapicker::JNativeCameraDevice>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+    return margelo::nitro::mediapicker::JNativeCameraDevice::borrowedFromValue(valueFromJSI(runtime, value));
   }
 
-  int32_t JSIConverter<jni::local_ref<margelo::nitro::imagepicker::JNativeCameraDevice>>::valueFromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  int32_t JSIConverter<jni::local_ref<margelo::nitro::mediapicker::JNativeCameraDevice>>::valueFromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     const auto string = value.asString(runtime).utf8(runtime);
     switch (hashString(string)) {
       case hashString("back"): return 0;
@@ -30,7 +30,7 @@ namespace margelo::nitro {
     }
   }
 
-  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::imagepicker::JNativeCameraDevice>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::imagepicker::JNativeCameraDevice> value) {
+  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::mediapicker::JNativeCameraDevice>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::mediapicker::JNativeCameraDevice> value) {
     switch (value->value()) {
       case 0: return createJSIString<"back">(runtime);
       case 1: return createJSIString<"front">(runtime);
@@ -39,7 +39,7 @@ namespace margelo::nitro {
     }
   }
 
-  bool JSIConverter<jni::local_ref<margelo::nitro::imagepicker::JNativeCameraDevice>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<jni::local_ref<margelo::nitro::mediapicker::JNativeCameraDevice>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isString()) return false;
     const auto string = value.getString(runtime).utf8(runtime);
     switch (hashString(string)) {

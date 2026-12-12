@@ -5,10 +5,10 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <NitroImagePicker/private/JNativePickedAsset.hpp>
+#include <NitroMediaPicker/private/JNativePickedAsset.hpp>
 #include <NitroModules/JNIConverter+String.hpp>
 #include <NitroModules/JSIConverter+JString.hpp>
-#include <NitroImagePicker/private/JNativeMediaKind.hpp>
+#include <NitroMediaPicker/private/JNativeMediaKind.hpp>
 #include <NitroModules/JNIConverter+Primitives.hpp>
 #include <NitroModules/JSIConverter+JNIPrimitives.hpp>
 #include <NitroModules/JNIConverter+Optional.hpp>
@@ -18,16 +18,16 @@
 
 namespace margelo::nitro {
 
-  jni::local_ref<margelo::nitro::imagepicker::JNativePickedAsset> JSIConverter<jni::local_ref<margelo::nitro::imagepicker::JNativePickedAsset>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  jni::local_ref<margelo::nitro::mediapicker::JNativePickedAsset> JSIConverter<jni::local_ref<margelo::nitro::mediapicker::JNativePickedAsset>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     auto object = value.asObject(runtime);
-    return margelo::nitro::imagepicker::JNativePickedAsset::create(JSIConverter<jni::local_ref<jni::JString>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "path"))), JSIConverter<jni::local_ref<jni::JString>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "uri"))), JSIConverter<jni::local_ref<margelo::nitro::imagepicker::JNativeMediaKind>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "kind"))), JSIConverter<jni::local_ref<jni::JString>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "mimeType"))), JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "width"))), JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "height"))), JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "fileSize"))), JSIConverter<jni::local_ref<jni::JString>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "fileName"))), JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "duration"))), JSIConverter<jni::local_ref<JOptional<jni::JString>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "assetId"))), JSIConverter<jni::local_ref<JOptional<jni::JString>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "exifJson"))));
+    return margelo::nitro::mediapicker::JNativePickedAsset::create(JSIConverter<jni::local_ref<jni::JString>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "path"))), JSIConverter<jni::local_ref<jni::JString>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "uri"))), JSIConverter<jni::local_ref<margelo::nitro::mediapicker::JNativeMediaKind>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "kind"))), JSIConverter<jni::local_ref<jni::JString>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "mimeType"))), JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "width"))), JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "height"))), JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "fileSize"))), JSIConverter<jni::local_ref<jni::JString>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "fileName"))), JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "duration"))), JSIConverter<jni::local_ref<JOptional<jni::JString>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "assetId"))), JSIConverter<jni::local_ref<JOptional<jni::JString>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "exifJson"))));
   }
 
-  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::imagepicker::JNativePickedAsset>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::imagepicker::JNativePickedAsset> value) {
+  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::mediapicker::JNativePickedAsset>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::mediapicker::JNativePickedAsset> value) {
     jsi::Object object(runtime);
     object.setProperty(runtime, PropNameIDCache::get(runtime, "path"), JSIConverter<jni::local_ref<jni::JString>>::toJSI(runtime, value->getPath()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "uri"), JSIConverter<jni::local_ref<jni::JString>>::toJSI(runtime, value->getUri()));
-    object.setProperty(runtime, PropNameIDCache::get(runtime, "kind"), JSIConverter<jni::local_ref<margelo::nitro::imagepicker::JNativeMediaKind>>::toJSI(runtime, value->getKind()));
+    object.setProperty(runtime, PropNameIDCache::get(runtime, "kind"), JSIConverter<jni::local_ref<margelo::nitro::mediapicker::JNativeMediaKind>>::toJSI(runtime, value->getKind()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "mimeType"), JSIConverter<jni::local_ref<jni::JString>>::toJSI(runtime, value->getMimeType()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "width"), JSIConverter<jdouble>::toJSI(runtime, value->getWidth()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "height"), JSIConverter<jdouble>::toJSI(runtime, value->getHeight()));
@@ -39,11 +39,11 @@ namespace margelo::nitro {
     return object;
   }
 
-  bool JSIConverter<jni::local_ref<margelo::nitro::imagepicker::JNativePickedAsset>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<jni::local_ref<margelo::nitro::mediapicker::JNativePickedAsset>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isObject()) return false;
     auto object = value.getObject(runtime);
     if (!isPlainObject(runtime, object)) return false;
-    return JSIConverter<jni::local_ref<jni::JString>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "path"))) && JSIConverter<jni::local_ref<jni::JString>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "uri"))) && JSIConverter<jni::local_ref<margelo::nitro::imagepicker::JNativeMediaKind>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "kind"))) && JSIConverter<jni::local_ref<jni::JString>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "mimeType"))) && JSIConverter<jdouble>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "width"))) && JSIConverter<jdouble>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "height"))) && JSIConverter<jdouble>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "fileSize"))) && JSIConverter<jni::local_ref<jni::JString>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "fileName"))) && JSIConverter<jdouble>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "duration"))) && JSIConverter<jni::local_ref<JOptional<jni::JString>>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "assetId"))) && JSIConverter<jni::local_ref<JOptional<jni::JString>>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "exifJson")));
+    return JSIConverter<jni::local_ref<jni::JString>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "path"))) && JSIConverter<jni::local_ref<jni::JString>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "uri"))) && JSIConverter<jni::local_ref<margelo::nitro::mediapicker::JNativeMediaKind>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "kind"))) && JSIConverter<jni::local_ref<jni::JString>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "mimeType"))) && JSIConverter<jdouble>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "width"))) && JSIConverter<jdouble>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "height"))) && JSIConverter<jdouble>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "fileSize"))) && JSIConverter<jni::local_ref<jni::JString>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "fileName"))) && JSIConverter<jdouble>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "duration"))) && JSIConverter<jni::local_ref<JOptional<jni::JString>>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "assetId"))) && JSIConverter<jni::local_ref<JOptional<jni::JString>>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "exifJson")));
   }
 
 } // namespace margelo::nitro

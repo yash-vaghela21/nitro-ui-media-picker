@@ -28,7 +28,7 @@
   },
   "nitroUI": {
     "android": {
-      "activityInitializer": "com.margelo.nitro.imagepicker.ImagePickerActivityInitializer"
+      "activityInitializer": "com.margelo.nitro.mediapicker.ImagePickerActivityInitializer"
     }
   },
   "type": "module",

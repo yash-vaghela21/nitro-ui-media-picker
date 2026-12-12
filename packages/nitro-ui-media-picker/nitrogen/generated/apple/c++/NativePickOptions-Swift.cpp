@@ -5,35 +5,35 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <NitroImagePicker/private/NativePickOptions-Swift.hpp>
-#include <NitroImagePicker/private/NitroImagePicker-Swift-Cxx-Umbrella.hpp>
+#include <NitroMediaPicker/private/NativePickOptions-Swift.hpp>
+#include <NitroMediaPicker/private/NitroMediaPicker-Swift-Cxx-Umbrella.hpp>
 #include <NitroModules/PropNameIDCache.hpp>
 
 namespace margelo::nitro {
 
-  ::NitroImagePicker::NativePickOptions JSIConverter<::NitroImagePicker::NativePickOptions>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  ::NitroMediaPicker::NativePickOptions JSIConverter<::NitroMediaPicker::NativePickOptions>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     auto object = value.asObject(runtime);
-    return ::NitroImagePicker::NativePickOptions::init_cxx(JSIConverter<swift::Array<::NitroImagePicker::NativeMediaKind>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "mediaKinds"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "selectionLimit"))), JSIConverter<bool>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "orderedSelection"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "maxWidth"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "maxHeight"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "quality"))), JSIConverter<::NitroImagePicker::NativeOutputFormat>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "format"))), JSIConverter<bool>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "includeExif"))));
+    return ::NitroMediaPicker::NativePickOptions::init_cxx(JSIConverter<swift::Array<::NitroMediaPicker::NativeMediaKind>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "mediaKinds"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "selectionLimit"))), JSIConverter<bool>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "orderedSelection"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "maxWidth"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "maxHeight"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "quality"))), JSIConverter<::NitroMediaPicker::NativeOutputFormat>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "format"))), JSIConverter<bool>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "includeExif"))));
   }
 
-  jsi::Value JSIConverter<::NitroImagePicker::NativePickOptions>::toJSI(jsi::Runtime& runtime, const ::NitroImagePicker::NativePickOptions& value) {
+  jsi::Value JSIConverter<::NitroMediaPicker::NativePickOptions>::toJSI(jsi::Runtime& runtime, const ::NitroMediaPicker::NativePickOptions& value) {
     jsi::Object object(runtime);
-    object.setProperty(runtime, PropNameIDCache::get(runtime, "mediaKinds"), JSIConverter<swift::Array<::NitroImagePicker::NativeMediaKind>>::toJSI(runtime, value.getMediaKinds_cxx()));
+    object.setProperty(runtime, PropNameIDCache::get(runtime, "mediaKinds"), JSIConverter<swift::Array<::NitroMediaPicker::NativeMediaKind>>::toJSI(runtime, value.getMediaKinds_cxx()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "selectionLimit"), JSIConverter<double>::toJSI(runtime, value.getSelectionLimit_cxx()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "orderedSelection"), JSIConverter<bool>::toJSI(runtime, value.getOrderedSelection_cxx()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "maxWidth"), JSIConverter<double>::toJSI(runtime, value.getMaxWidth_cxx()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "maxHeight"), JSIConverter<double>::toJSI(runtime, value.getMaxHeight_cxx()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "quality"), JSIConverter<double>::toJSI(runtime, value.getQuality_cxx()));
-    object.setProperty(runtime, PropNameIDCache::get(runtime, "format"), JSIConverter<::NitroImagePicker::NativeOutputFormat>::toJSI(runtime, value.getFormat_cxx()));
+    object.setProperty(runtime, PropNameIDCache::get(runtime, "format"), JSIConverter<::NitroMediaPicker::NativeOutputFormat>::toJSI(runtime, value.getFormat_cxx()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "includeExif"), JSIConverter<bool>::toJSI(runtime, value.getIncludeExif_cxx()));
     return object;
   }
 
-  bool JSIConverter<::NitroImagePicker::NativePickOptions>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<::NitroMediaPicker::NativePickOptions>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isObject()) return false;
     auto object = value.getObject(runtime);
     if (!isPlainObject(runtime, object)) return false;
-    return JSIConverter<swift::Array<::NitroImagePicker::NativeMediaKind>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "mediaKinds"))) && JSIConverter<double>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "selectionLimit"))) && JSIConverter<bool>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "orderedSelection"))) && JSIConverter<double>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "maxWidth"))) && JSIConverter<double>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "maxHeight"))) && JSIConverter<double>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "quality"))) && JSIConverter<::NitroImagePicker::NativeOutputFormat>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "format"))) && JSIConverter<bool>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "includeExif")));
+    return JSIConverter<swift::Array<::NitroMediaPicker::NativeMediaKind>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "mediaKinds"))) && JSIConverter<double>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "selectionLimit"))) && JSIConverter<bool>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "orderedSelection"))) && JSIConverter<double>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "maxWidth"))) && JSIConverter<double>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "maxHeight"))) && JSIConverter<double>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "quality"))) && JSIConverter<::NitroMediaPicker::NativeOutputFormat>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "format"))) && JSIConverter<bool>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "includeExif")));
   }
 
 } // namespace margelo::nitro

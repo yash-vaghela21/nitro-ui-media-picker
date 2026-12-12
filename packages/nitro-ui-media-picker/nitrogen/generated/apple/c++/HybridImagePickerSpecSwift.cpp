@@ -5,12 +5,12 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <NitroImagePicker/private/HybridImagePickerSpecSwift.hpp>
+#include <NitroMediaPicker/private/HybridImagePickerSpecSwift.hpp>
 #include <NitroModules/SwiftConverter.hpp>
 #include <NitroModules/SwiftResult.hpp>
 #include <optional>
 
-namespace margelo::nitro::imagepicker {
+namespace margelo::nitro::mediapicker {
 
   std::string HybridImagePickerSpecSwift::toString() {
     return SwiftConverter<std::string, swift::String>::fromSwift(_swiftPart.toString());
@@ -28,8 +28,8 @@ namespace margelo::nitro::imagepicker {
     return std::move(__result.value());
   }
 
-  Promise<::NitroImagePicker::NativePickResult> HybridImagePickerSpecSwift::pickMedia(const ::NitroImagePicker::NativePickOptions& options) {
-    auto __result = withCxxResult<Promise<::NitroImagePicker::NativePickResult>>([&](void* __outResult) {
+  Promise<::NitroMediaPicker::NativePickResult> HybridImagePickerSpecSwift::pickMedia(const ::NitroMediaPicker::NativePickOptions& options) {
+    auto __result = withCxxResult<Promise<::NitroMediaPicker::NativePickResult>>([&](void* __outResult) {
       return _swiftPart.pickMedia(options, __outResult);
     });
     if (__result.hasError()) [[unlikely]] {
@@ -38,8 +38,8 @@ namespace margelo::nitro::imagepicker {
     return std::move(__result.value());
   }
 
-  Promise<::NitroImagePicker::NativePickResult> HybridImagePickerSpecSwift::captureMedia(const ::NitroImagePicker::NativeCaptureOptions& options) {
-    auto __result = withCxxResult<Promise<::NitroImagePicker::NativePickResult>>([&](void* __outResult) {
+  Promise<::NitroMediaPicker::NativePickResult> HybridImagePickerSpecSwift::captureMedia(const ::NitroMediaPicker::NativeCaptureOptions& options) {
+    auto __result = withCxxResult<Promise<::NitroMediaPicker::NativePickResult>>([&](void* __outResult) {
       return _swiftPart.captureMedia(options, __outResult);
     });
     if (__result.hasError()) [[unlikely]] {
@@ -48,8 +48,8 @@ namespace margelo::nitro::imagepicker {
     return std::move(__result.value());
   }
 
-  Promise<::NitroImagePicker::SwiftContainer_swift__Optional___NitroImagePicker__NativePickResult_> HybridImagePickerSpecSwift::getPendingResult() {
-    auto __result = withCxxResult<Promise<::NitroImagePicker::SwiftContainer_swift__Optional___NitroImagePicker__NativePickResult_>>([&](void* __outResult) {
+  Promise<::NitroMediaPicker::SwiftContainer_swift__Optional___NitroMediaPicker__NativePickResult_> HybridImagePickerSpecSwift::getPendingResult() {
+    auto __result = withCxxResult<Promise<::NitroMediaPicker::SwiftContainer_swift__Optional___NitroMediaPicker__NativePickResult_>>([&](void* __outResult) {
       return _swiftPart.getPendingResult(__outResult);
     });
     if (__result.hasError()) [[unlikely]] {
@@ -68,8 +68,8 @@ namespace margelo::nitro::imagepicker {
     return std::move(__result.value());
   }
 
-  Promise<::NitroImagePicker::NativePickedAsset> HybridImagePickerSpecSwift::processEncodedImage(const ArrayBuffer& data, const swift::String& fileExtension, const ::NitroImagePicker::NativePickOptions& options) {
-    auto __result = withCxxResult<Promise<::NitroImagePicker::NativePickedAsset>>([&](void* __outResult) {
+  Promise<::NitroMediaPicker::NativePickedAsset> HybridImagePickerSpecSwift::processEncodedImage(const ArrayBuffer& data, const swift::String& fileExtension, const ::NitroMediaPicker::NativePickOptions& options) {
+    auto __result = withCxxResult<Promise<::NitroMediaPicker::NativePickedAsset>>([&](void* __outResult) {
       return _swiftPart.processEncodedImage(data, fileExtension, options, __outResult);
     });
     if (__result.hasError()) [[unlikely]] {
@@ -78,8 +78,8 @@ namespace margelo::nitro::imagepicker {
     return std::move(__result.value());
   }
 
-  Promise<::NitroImagePicker::NativePickedAsset> HybridImagePickerSpecSwift::processFile(const swift::String& path, const ::NitroImagePicker::NativePickOptions& options) {
-    auto __result = withCxxResult<Promise<::NitroImagePicker::NativePickedAsset>>([&](void* __outResult) {
+  Promise<::NitroMediaPicker::NativePickedAsset> HybridImagePickerSpecSwift::processFile(const swift::String& path, const ::NitroMediaPicker::NativePickOptions& options) {
+    auto __result = withCxxResult<Promise<::NitroMediaPicker::NativePickedAsset>>([&](void* __outResult) {
       return _swiftPart.processFile(path, options, __outResult);
     });
     if (__result.hasError()) [[unlikely]] {
@@ -90,12 +90,12 @@ namespace margelo::nitro::imagepicker {
 
   // Constructor
 
-  ::NitroImagePicker::HybridImagePickerSpec_cxx HybridImagePickerSpecSwift::constructor() {
-    auto __result = ::NitroImagePicker::HybridImagePickerSpec_cxx::constructor();
+  ::NitroMediaPicker::HybridImagePickerSpec_cxx HybridImagePickerSpecSwift::constructor() {
+    auto __result = ::NitroMediaPicker::HybridImagePickerSpec_cxx::constructor();
     if (__result.hasError()) [[unlikely]] {
       std::rethrow_exception(__result.error());
     }
-    return ::NitroImagePicker::HybridImagePickerSpec_cxx::fromUnsafe(__result.value());
+    return ::NitroMediaPicker::HybridImagePickerSpec_cxx::fromUnsafe(__result.value());
   }
 
   const std::shared_ptr<const HybridClass>& HybridImagePickerSpecSwift::Class::get() {
@@ -112,4 +112,4 @@ namespace margelo::nitro::imagepicker {
     return hybridClass;
   }
 
-} // namespace margelo::nitro::imagepicker
+} // namespace margelo::nitro::mediapicker

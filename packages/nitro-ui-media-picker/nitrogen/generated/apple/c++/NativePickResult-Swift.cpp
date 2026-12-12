@@ -5,29 +5,29 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <NitroImagePicker/private/NativePickResult-Swift.hpp>
-#include <NitroImagePicker/private/NitroImagePicker-Swift-Cxx-Umbrella.hpp>
+#include <NitroMediaPicker/private/NativePickResult-Swift.hpp>
+#include <NitroMediaPicker/private/NitroMediaPicker-Swift-Cxx-Umbrella.hpp>
 #include <NitroModules/PropNameIDCache.hpp>
 
 namespace margelo::nitro {
 
-  ::NitroImagePicker::NativePickResult JSIConverter<::NitroImagePicker::NativePickResult>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  ::NitroMediaPicker::NativePickResult JSIConverter<::NitroMediaPicker::NativePickResult>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     auto object = value.asObject(runtime);
-    return ::NitroImagePicker::NativePickResult::init_cxx(JSIConverter<bool>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "canceled"))), JSIConverter<swift::Array<::NitroImagePicker::NativePickedAsset>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "assets"))));
+    return ::NitroMediaPicker::NativePickResult::init_cxx(JSIConverter<bool>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "canceled"))), JSIConverter<swift::Array<::NitroMediaPicker::NativePickedAsset>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "assets"))));
   }
 
-  jsi::Value JSIConverter<::NitroImagePicker::NativePickResult>::toJSI(jsi::Runtime& runtime, const ::NitroImagePicker::NativePickResult& value) {
+  jsi::Value JSIConverter<::NitroMediaPicker::NativePickResult>::toJSI(jsi::Runtime& runtime, const ::NitroMediaPicker::NativePickResult& value) {
     jsi::Object object(runtime);
     object.setProperty(runtime, PropNameIDCache::get(runtime, "canceled"), JSIConverter<bool>::toJSI(runtime, value.getCanceled_cxx()));
-    object.setProperty(runtime, PropNameIDCache::get(runtime, "assets"), JSIConverter<swift::Array<::NitroImagePicker::NativePickedAsset>>::toJSI(runtime, value.getAssets_cxx()));
+    object.setProperty(runtime, PropNameIDCache::get(runtime, "assets"), JSIConverter<swift::Array<::NitroMediaPicker::NativePickedAsset>>::toJSI(runtime, value.getAssets_cxx()));
     return object;
   }
 
-  bool JSIConverter<::NitroImagePicker::NativePickResult>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<::NitroMediaPicker::NativePickResult>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isObject()) return false;
     auto object = value.getObject(runtime);
     if (!isPlainObject(runtime, object)) return false;
-    return JSIConverter<bool>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "canceled"))) && JSIConverter<swift::Array<::NitroImagePicker::NativePickedAsset>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "assets")));
+    return JSIConverter<bool>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "canceled"))) && JSIConverter<swift::Array<::NitroMediaPicker::NativePickedAsset>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "assets")));
   }
 
 } // namespace margelo::nitro

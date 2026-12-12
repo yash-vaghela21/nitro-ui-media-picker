@@ -5,8 +5,8 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <NitroImagePicker/private/NativeOutputFormat-Swift.hpp>
-#include <NitroImagePicker/private/NitroImagePicker-Swift-Cxx-Umbrella.hpp>
+#include <NitroMediaPicker/private/NativeOutputFormat-Swift.hpp>
+#include <NitroMediaPicker/private/NitroMediaPicker-Swift-Cxx-Umbrella.hpp>
 #include <NitroModules/NitroDefines.hpp>
 #include <NitroModules/NitroHash.hpp>
 #include <NitroModules/NumberUtils.hpp>
@@ -14,19 +14,19 @@
 
 namespace margelo::nitro {
 
-  ::NitroImagePicker::NativeOutputFormat JSIConverter<::NitroImagePicker::NativeOutputFormat>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  ::NitroMediaPicker::NativeOutputFormat JSIConverter<::NitroMediaPicker::NativeOutputFormat>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     const auto string = value.asString(runtime).utf8(runtime);
     switch (hashString(string)) {
-      case hashString("original"): return ::NitroImagePicker::NativeOutputFormat::fromRawValue(0);
-      case hashString("jpeg"): return ::NitroImagePicker::NativeOutputFormat::fromRawValue(1);
-      case hashString("png"): return ::NitroImagePicker::NativeOutputFormat::fromRawValue(2);
-      case hashString("heic"): return ::NitroImagePicker::NativeOutputFormat::fromRawValue(3);
+      case hashString("original"): return ::NitroMediaPicker::NativeOutputFormat::fromRawValue(0);
+      case hashString("jpeg"): return ::NitroMediaPicker::NativeOutputFormat::fromRawValue(1);
+      case hashString("png"): return ::NitroMediaPicker::NativeOutputFormat::fromRawValue(2);
+      case hashString("heic"): return ::NitroMediaPicker::NativeOutputFormat::fromRawValue(3);
       default: [[unlikely]]
         throw std::invalid_argument("Cannot convert \"" + string + "\" to enum NativeOutputFormat - invalid value!");
     }
   }
 
-  jsi::Value JSIConverter<::NitroImagePicker::NativeOutputFormat>::toJSI(jsi::Runtime& runtime, const ::NitroImagePicker::NativeOutputFormat& value) {
+  jsi::Value JSIConverter<::NitroMediaPicker::NativeOutputFormat>::toJSI(jsi::Runtime& runtime, const ::NitroMediaPicker::NativeOutputFormat& value) {
     switch (value.getRawValue()) {
       case 0: return createJSIString<"original">(runtime);
       case 1: return createJSIString<"jpeg">(runtime);
@@ -37,7 +37,7 @@ namespace margelo::nitro {
     }
   }
 
-  bool JSIConverter<::NitroImagePicker::NativeOutputFormat>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<::NitroMediaPicker::NativeOutputFormat>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isString()) return false;
     const auto string = value.getString(runtime).utf8(runtime);
     switch (hashString(string)) {

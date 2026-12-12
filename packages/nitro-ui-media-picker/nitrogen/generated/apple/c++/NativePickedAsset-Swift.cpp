@@ -5,22 +5,22 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <NitroImagePicker/private/NativePickedAsset-Swift.hpp>
-#include <NitroImagePicker/private/NitroImagePicker-Swift-Cxx-Umbrella.hpp>
+#include <NitroMediaPicker/private/NativePickedAsset-Swift.hpp>
+#include <NitroMediaPicker/private/NitroMediaPicker-Swift-Cxx-Umbrella.hpp>
 #include <NitroModules/PropNameIDCache.hpp>
 
 namespace margelo::nitro {
 
-  ::NitroImagePicker::NativePickedAsset JSIConverter<::NitroImagePicker::NativePickedAsset>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  ::NitroMediaPicker::NativePickedAsset JSIConverter<::NitroMediaPicker::NativePickedAsset>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     auto object = value.asObject(runtime);
-    return ::NitroImagePicker::NativePickedAsset::init_cxx(JSIConverter<swift::String>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "path"))), JSIConverter<swift::String>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "uri"))), JSIConverter<::NitroImagePicker::NativeMediaKind>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "kind"))), JSIConverter<swift::String>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "mimeType"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "width"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "height"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "fileSize"))), JSIConverter<swift::String>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "fileName"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "duration"))), JSIConverter<swift::Optional<swift::String>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "assetId"))), JSIConverter<swift::Optional<swift::String>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "exifJson"))));
+    return ::NitroMediaPicker::NativePickedAsset::init_cxx(JSIConverter<swift::String>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "path"))), JSIConverter<swift::String>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "uri"))), JSIConverter<::NitroMediaPicker::NativeMediaKind>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "kind"))), JSIConverter<swift::String>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "mimeType"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "width"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "height"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "fileSize"))), JSIConverter<swift::String>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "fileName"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "duration"))), JSIConverter<swift::Optional<swift::String>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "assetId"))), JSIConverter<swift::Optional<swift::String>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "exifJson"))));
   }
 
-  jsi::Value JSIConverter<::NitroImagePicker::NativePickedAsset>::toJSI(jsi::Runtime& runtime, const ::NitroImagePicker::NativePickedAsset& value) {
+  jsi::Value JSIConverter<::NitroMediaPicker::NativePickedAsset>::toJSI(jsi::Runtime& runtime, const ::NitroMediaPicker::NativePickedAsset& value) {
     jsi::Object object(runtime);
     object.setProperty(runtime, PropNameIDCache::get(runtime, "path"), JSIConverter<swift::String>::toJSI(runtime, value.getPath_cxx()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "uri"), JSIConverter<swift::String>::toJSI(runtime, value.getUri_cxx()));
-    object.setProperty(runtime, PropNameIDCache::get(runtime, "kind"), JSIConverter<::NitroImagePicker::NativeMediaKind>::toJSI(runtime, value.getKind_cxx()));
+    object.setProperty(runtime, PropNameIDCache::get(runtime, "kind"), JSIConverter<::NitroMediaPicker::NativeMediaKind>::toJSI(runtime, value.getKind_cxx()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "mimeType"), JSIConverter<swift::String>::toJSI(runtime, value.getMimeType_cxx()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "width"), JSIConverter<double>::toJSI(runtime, value.getWidth_cxx()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "height"), JSIConverter<double>::toJSI(runtime, value.getHeight_cxx()));
@@ -32,11 +32,11 @@ namespace margelo::nitro {
     return object;
   }
 
-  bool JSIConverter<::NitroImagePicker::NativePickedAsset>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<::NitroMediaPicker::NativePickedAsset>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isObject()) return false;
     auto object = value.getObject(runtime);
     if (!isPlainObject(runtime, object)) return false;
-    return JSIConverter<swift::String>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "path"))) && JSIConverter<swift::String>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "uri"))) && JSIConverter<::NitroImagePicker::NativeMediaKind>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "kind"))) && JSIConverter<swift::String>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "mimeType"))) && JSIConverter<double>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "width"))) && JSIConverter<double>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "height"))) && JSIConverter<double>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "fileSize"))) && JSIConverter<swift::String>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "fileName"))) && JSIConverter<double>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "duration"))) && JSIConverter<swift::Optional<swift::String>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "assetId"))) && JSIConverter<swift::Optional<swift::String>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "exifJson")));
+    return JSIConverter<swift::String>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "path"))) && JSIConverter<swift::String>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "uri"))) && JSIConverter<::NitroMediaPicker::NativeMediaKind>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "kind"))) && JSIConverter<swift::String>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "mimeType"))) && JSIConverter<double>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "width"))) && JSIConverter<double>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "height"))) && JSIConverter<double>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "fileSize"))) && JSIConverter<swift::String>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "fileName"))) && JSIConverter<double>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "duration"))) && JSIConverter<swift::Optional<swift::String>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "assetId"))) && JSIConverter<swift::Optional<swift::String>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "exifJson")));
   }
 
 } // namespace margelo::nitro

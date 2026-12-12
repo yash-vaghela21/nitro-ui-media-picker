@@ -3,7 +3,7 @@
 import Foundation
 import PackageDescription
 
-let name = "NitroImagePicker"
+let name = "NitroMediaPicker"
 let generated = "nitrogen/generated"
 let nitroDependencies: [Target.Dependency] = [
   .product(name: "NitroModules", package: "nitro-core")

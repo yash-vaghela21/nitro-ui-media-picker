@@ -6,7 +6,7 @@
 ///
 public import NitroModules
 internal import CxxStdlib
-internal import NitroImagePickerAppleCxx
+internal import NitroMediaPickerAppleCxx
 
 /**
  * A class implementation that bridges HybridImagePickerSpec over to C++.
@@ -15,11 +15,11 @@ internal import NitroImagePickerAppleCxx
 @_expose(Cxx)
 public final class HybridImagePickerSpec_cxx {
   /**
-   * The Swift <> C++ bridge's namespace (`margelo::nitro::imagepicker::swift_bridge`)
-   * from `NitroImagePickerAppleCxx/NitroImagePickerAppleCxx.h`.
+   * The Swift <> C++ bridge's namespace (`margelo::nitro::mediapicker::swift_bridge`)
+   * from `NitroMediaPickerAppleCxx/NitroMediaPickerAppleCxx.h`.
    * This contains specialized C++ templates, and C++ helper functions that can be accessed from Swift.
    */
-  public typealias bridge = margelo.nitro.imagepicker.swift_bridge
+  public typealias bridge = margelo.nitro.mediapicker.swift_bridge
 
   /**
    * Holds the Swift implementation of `HybridImagePickerSpec`.
@@ -29,7 +29,7 @@ public final class HybridImagePickerSpec_cxx {
   /**
    * Holds a weak pointer to the C++ class that wraps the Swift class.
    */
-  private var __cxxPart: bridge.std__weak_ptr_margelo__nitro__imagepicker__HybridImagePickerSpec_ = .init()
+  private var __cxxPart: bridge.std__weak_ptr_margelo__nitro__mediapicker__HybridImagePickerSpec_ = .init()
 
   /**
    * Create a new `HybridImagePickerSpec_cxx` that wraps the given `HybridImagePickerSpec`.
@@ -71,13 +71,13 @@ public final class HybridImagePickerSpec_cxx {
    * Gets (or creates) the C++ part of this Hybrid Object.
    * This handle keeps the original native object alive.
    */
-  public func getCxxPart() -> bridge.std__shared_ptr_margelo__nitro__imagepicker__HybridImagePickerSpec_ {
+  public func getCxxPart() -> bridge.std__shared_ptr_margelo__nitro__mediapicker__HybridImagePickerSpec_ {
     let cached = __cxxPart.lock()
     if cached.use_count() > 0 {
       return cached
     }
-    let value = bridge.create_std__shared_ptr_margelo__nitro__imagepicker__HybridImagePickerSpec_(self.toUnsafe())
-    __cxxPart = bridge.weakify_std__shared_ptr_margelo__nitro__imagepicker__HybridImagePickerSpec_(value)
+    let value = bridge.create_std__shared_ptr_margelo__nitro__mediapicker__HybridImagePickerSpec_(self.toUnsafe())
+    __cxxPart = bridge.weakify_std__shared_ptr_margelo__nitro__mediapicker__HybridImagePickerSpec_(value)
     return value
   }
 
@@ -87,7 +87,7 @@ public final class HybridImagePickerSpec_cxx {
   // TODO: Remove this adapter and call the instance method directly once
   // https://github.com/swiftlang/swift/pull/92862 is merged and supported by our Swift toolchain.
   @_spi(NitroCxx)
-  public static func getCxxPart(_ value: borrowing HybridImagePickerSpec_cxx) -> bridge.std__shared_ptr_margelo__nitro__imagepicker__HybridImagePickerSpec_ {
+  public static func getCxxPart(_ value: borrowing HybridImagePickerSpec_cxx) -> bridge.std__shared_ptr_margelo__nitro__mediapicker__HybridImagePickerSpec_ {
     return value.getCxxPart()
   }
 
@@ -141,7 +141,7 @@ public final class HybridImagePickerSpec_cxx {
   public final func pickMedia(options: NativePickOptions, __outResult: UnsafeMutableRawPointer) -> bridge.Result_void {
     do {
       let value = try __implementation.pickMedia(options: options)
-      __outResult.initializeMemory(as: margelo.nitro.imagepicker.swift_bridge.Promise___NitroImagePicker__NativePickResult.self, repeating: value.toCpp(), count: 1)
+      __outResult.initializeMemory(as: margelo.nitro.mediapicker.swift_bridge.Promise___NitroMediaPicker__NativePickResult.self, repeating: value.toCpp(), count: 1)
       return bridge.Result_void.withValue()
     } catch {
       return bridge.Result_void.withError(error.toCpp())
@@ -151,7 +151,7 @@ public final class HybridImagePickerSpec_cxx {
   public final func captureMedia(options: NativeCaptureOptions, __outResult: UnsafeMutableRawPointer) -> bridge.Result_void {
     do {
       let value = try __implementation.captureMedia(options: options)
-      __outResult.initializeMemory(as: margelo.nitro.imagepicker.swift_bridge.Promise___NitroImagePicker__NativePickResult.self, repeating: value.toCpp(), count: 1)
+      __outResult.initializeMemory(as: margelo.nitro.mediapicker.swift_bridge.Promise___NitroMediaPicker__NativePickResult.self, repeating: value.toCpp(), count: 1)
       return bridge.Result_void.withValue()
     } catch {
       return bridge.Result_void.withError(error.toCpp())
@@ -161,7 +161,7 @@ public final class HybridImagePickerSpec_cxx {
   public final func getPendingResult(__outResult: UnsafeMutableRawPointer) -> bridge.Result_void {
     do {
       let value = try __implementation.getPendingResult()
-      __outResult.initializeMemory(as: margelo.nitro.imagepicker.swift_bridge.Promise___NitroImagePicker__SwiftContainer_swift__Optional___NitroImagePicker__NativePickResult_.self, repeating: value.toCpp(), count: 1)
+      __outResult.initializeMemory(as: margelo.nitro.mediapicker.swift_bridge.Promise___NitroMediaPicker__SwiftContainer_swift__Optional___NitroMediaPicker__NativePickResult_.self, repeating: value.toCpp(), count: 1)
       return bridge.Result_void.withValue()
     } catch {
       return bridge.Result_void.withError(error.toCpp())
@@ -171,7 +171,7 @@ public final class HybridImagePickerSpec_cxx {
   public final func clearCache(__outResult: UnsafeMutableRawPointer) -> bridge.Result_void {
     do {
       let value = try __implementation.clearCache()
-      __outResult.initializeMemory(as: margelo.nitro.imagepicker.swift_bridge.Promise_void.self, repeating: value.toCpp(), count: 1)
+      __outResult.initializeMemory(as: margelo.nitro.mediapicker.swift_bridge.Promise_void.self, repeating: value.toCpp(), count: 1)
       return bridge.Result_void.withValue()
     } catch {
       return bridge.Result_void.withError(error.toCpp())
@@ -181,7 +181,7 @@ public final class HybridImagePickerSpec_cxx {
   public final func processEncodedImage(data: ArrayBuffer, fileExtension: String, options: NativePickOptions, __outResult: UnsafeMutableRawPointer) -> bridge.Result_void {
     do {
       let value = try __implementation.processEncodedImage(data: data, fileExtension: fileExtension, options: options)
-      __outResult.initializeMemory(as: margelo.nitro.imagepicker.swift_bridge.Promise___NitroImagePicker__NativePickedAsset.self, repeating: value.toCpp(), count: 1)
+      __outResult.initializeMemory(as: margelo.nitro.mediapicker.swift_bridge.Promise___NitroMediaPicker__NativePickedAsset.self, repeating: value.toCpp(), count: 1)
       return bridge.Result_void.withValue()
     } catch {
       return bridge.Result_void.withError(error.toCpp())
@@ -191,7 +191,7 @@ public final class HybridImagePickerSpec_cxx {
   public final func processFile(path: String, options: NativePickOptions, __outResult: UnsafeMutableRawPointer) -> bridge.Result_void {
     do {
       let value = try __implementation.processFile(path: path, options: options)
-      __outResult.initializeMemory(as: margelo.nitro.imagepicker.swift_bridge.Promise___NitroImagePicker__NativePickedAsset.self, repeating: value.toCpp(), count: 1)
+      __outResult.initializeMemory(as: margelo.nitro.mediapicker.swift_bridge.Promise___NitroMediaPicker__NativePickedAsset.self, repeating: value.toCpp(), count: 1)
       return bridge.Result_void.withValue()
     } catch {
       return bridge.Result_void.withError(error.toCpp())

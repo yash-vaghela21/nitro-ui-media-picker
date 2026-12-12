@@ -5,24 +5,24 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <NitroImagePicker/private/HybridImagePickerSpec_cxx-Swift.hpp>
-#include <NitroImagePicker/private/NitroImagePicker-Swift-Cxx-Umbrella.hpp>
-#include <NitroImagePicker/private/HybridImagePickerSpecSwift.hpp>
+#include <NitroMediaPicker/private/HybridImagePickerSpec_cxx-Swift.hpp>
+#include <NitroMediaPicker/private/NitroMediaPicker-Swift-Cxx-Umbrella.hpp>
+#include <NitroMediaPicker/private/HybridImagePickerSpecSwift.hpp>
 
 namespace margelo::nitro {
 
-  ::NitroImagePicker::HybridImagePickerSpec_cxx JSIConverter<::NitroImagePicker::HybridImagePickerSpec_cxx>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
-    auto hybridSpec = JSIConverter<std::shared_ptr<margelo::nitro::imagepicker::HybridImagePickerSpecSwift>>::fromJSI(runtime, value);
-    return ::NitroImagePicker::HybridImagePickerSpec_cxx::fromUnsafe(margelo::nitro::imagepicker::swift_bridge::get_std__shared_ptr_margelo__nitro__imagepicker__HybridImagePickerSpec_(hybridSpec));
+  ::NitroMediaPicker::HybridImagePickerSpec_cxx JSIConverter<::NitroMediaPicker::HybridImagePickerSpec_cxx>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+    auto hybridSpec = JSIConverter<std::shared_ptr<margelo::nitro::mediapicker::HybridImagePickerSpecSwift>>::fromJSI(runtime, value);
+    return ::NitroMediaPicker::HybridImagePickerSpec_cxx::fromUnsafe(margelo::nitro::mediapicker::swift_bridge::get_std__shared_ptr_margelo__nitro__mediapicker__HybridImagePickerSpec_(hybridSpec));
   }
 
-  jsi::Value JSIConverter<::NitroImagePicker::HybridImagePickerSpec_cxx>::toJSI(jsi::Runtime& runtime, const ::NitroImagePicker::HybridImagePickerSpec_cxx& value) {
-    auto hybridSpec = ::NitroImagePicker::HybridImagePickerSpec_cxx::getCxxPart(value);
-    return JSIConverter<std::shared_ptr<margelo::nitro::imagepicker::HybridImagePickerSpecSwift>>::toJSI(runtime, hybridSpec);
+  jsi::Value JSIConverter<::NitroMediaPicker::HybridImagePickerSpec_cxx>::toJSI(jsi::Runtime& runtime, const ::NitroMediaPicker::HybridImagePickerSpec_cxx& value) {
+    auto hybridSpec = ::NitroMediaPicker::HybridImagePickerSpec_cxx::getCxxPart(value);
+    return JSIConverter<std::shared_ptr<margelo::nitro::mediapicker::HybridImagePickerSpecSwift>>::toJSI(runtime, hybridSpec);
   }
 
-  bool JSIConverter<::NitroImagePicker::HybridImagePickerSpec_cxx>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
-    return JSIConverter<std::shared_ptr<margelo::nitro::imagepicker::HybridImagePickerSpecSwift>>::canConvert(runtime, value);
+  bool JSIConverter<::NitroMediaPicker::HybridImagePickerSpec_cxx>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+    return JSIConverter<std::shared_ptr<margelo::nitro::mediapicker::HybridImagePickerSpecSwift>>::canConvert(runtime, value);
   }
 
 } // namespace margelo::nitro

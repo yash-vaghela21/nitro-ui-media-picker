@@ -5,8 +5,8 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <NitroImagePicker/private/NativeMediaKind-Swift.hpp>
-#include <NitroImagePicker/private/NitroImagePicker-Swift-Cxx-Umbrella.hpp>
+#include <NitroMediaPicker/private/NativeMediaKind-Swift.hpp>
+#include <NitroMediaPicker/private/NitroMediaPicker-Swift-Cxx-Umbrella.hpp>
 #include <NitroModules/NitroDefines.hpp>
 #include <NitroModules/NitroHash.hpp>
 #include <NitroModules/NumberUtils.hpp>
@@ -14,17 +14,17 @@
 
 namespace margelo::nitro {
 
-  ::NitroImagePicker::NativeMediaKind JSIConverter<::NitroImagePicker::NativeMediaKind>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  ::NitroMediaPicker::NativeMediaKind JSIConverter<::NitroMediaPicker::NativeMediaKind>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     const auto string = value.asString(runtime).utf8(runtime);
     switch (hashString(string)) {
-      case hashString("image"): return ::NitroImagePicker::NativeMediaKind::fromRawValue(0);
-      case hashString("video"): return ::NitroImagePicker::NativeMediaKind::fromRawValue(1);
+      case hashString("image"): return ::NitroMediaPicker::NativeMediaKind::fromRawValue(0);
+      case hashString("video"): return ::NitroMediaPicker::NativeMediaKind::fromRawValue(1);
       default: [[unlikely]]
         throw std::invalid_argument("Cannot convert \"" + string + "\" to enum NativeMediaKind - invalid value!");
     }
   }
 
-  jsi::Value JSIConverter<::NitroImagePicker::NativeMediaKind>::toJSI(jsi::Runtime& runtime, const ::NitroImagePicker::NativeMediaKind& value) {
+  jsi::Value JSIConverter<::NitroMediaPicker::NativeMediaKind>::toJSI(jsi::Runtime& runtime, const ::NitroMediaPicker::NativeMediaKind& value) {
     switch (value.getRawValue()) {
       case 0: return createJSIString<"image">(runtime);
       case 1: return createJSIString<"video">(runtime);
@@ -33,7 +33,7 @@ namespace margelo::nitro {
     }
   }
 
-  bool JSIConverter<::NitroImagePicker::NativeMediaKind>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<::NitroMediaPicker::NativeMediaKind>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isString()) return false;
     const auto string = value.getString(runtime).utf8(runtime);
     switch (hashString(string)) {

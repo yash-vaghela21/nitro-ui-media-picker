@@ -20,7 +20,7 @@
     </service>
     <!-- Added by nitro-ui-media-picker: receives photos and videos from the camera app. -->
     <provider
-      android:name="com.margelo.nitro.imagepicker.CaptureFileProvider"
+      android:name="com.margelo.nitro.mediapicker.CaptureFileProvider"
       android:authorities="${applicationId}.nitro-ui-media-picker.capture"
       android:exported="false"
       android:grantUriPermissions="true" />

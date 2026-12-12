@@ -5,40 +5,40 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <NitroImagePicker/private/JNativeCaptureOptions.hpp>
-#include <NitroImagePicker/private/JNativeMediaKind.hpp>
-#include <NitroImagePicker/private/JNativeCameraDevice.hpp>
+#include <NitroMediaPicker/private/JNativeCaptureOptions.hpp>
+#include <NitroMediaPicker/private/JNativeMediaKind.hpp>
+#include <NitroMediaPicker/private/JNativeCameraDevice.hpp>
 #include <NitroModules/JNIConverter+Primitives.hpp>
 #include <NitroModules/JSIConverter+JNIPrimitives.hpp>
-#include <NitroImagePicker/private/JNativeOutputFormat.hpp>
+#include <NitroMediaPicker/private/JNativeOutputFormat.hpp>
 #include <NitroModules/PropNameIDCache.hpp>
 #include <NitroModules/JSIHelpers.hpp>
 
 namespace margelo::nitro {
 
-  jni::local_ref<margelo::nitro::imagepicker::JNativeCaptureOptions> JSIConverter<jni::local_ref<margelo::nitro::imagepicker::JNativeCaptureOptions>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  jni::local_ref<margelo::nitro::mediapicker::JNativeCaptureOptions> JSIConverter<jni::local_ref<margelo::nitro::mediapicker::JNativeCaptureOptions>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     auto object = value.asObject(runtime);
-    return margelo::nitro::imagepicker::JNativeCaptureOptions::create(JSIConverter<jni::local_ref<margelo::nitro::imagepicker::JNativeMediaKind>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "kind"))), JSIConverter<jni::local_ref<margelo::nitro::imagepicker::JNativeCameraDevice>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "camera"))), JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "maxDuration"))), JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "maxWidth"))), JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "maxHeight"))), JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "quality"))), JSIConverter<jni::local_ref<margelo::nitro::imagepicker::JNativeOutputFormat>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "format"))), JSIConverter<jboolean>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "includeExif"))));
+    return margelo::nitro::mediapicker::JNativeCaptureOptions::create(JSIConverter<jni::local_ref<margelo::nitro::mediapicker::JNativeMediaKind>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "kind"))), JSIConverter<jni::local_ref<margelo::nitro::mediapicker::JNativeCameraDevice>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "camera"))), JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "maxDuration"))), JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "maxWidth"))), JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "maxHeight"))), JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "quality"))), JSIConverter<jni::local_ref<margelo::nitro::mediapicker::JNativeOutputFormat>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "format"))), JSIConverter<jboolean>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "includeExif"))));
   }
 
-  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::imagepicker::JNativeCaptureOptions>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::imagepicker::JNativeCaptureOptions> value) {
+  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::mediapicker::JNativeCaptureOptions>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::mediapicker::JNativeCaptureOptions> value) {
     jsi::Object object(runtime);
-    object.setProperty(runtime, PropNameIDCache::get(runtime, "kind"), JSIConverter<jni::local_ref<margelo::nitro::imagepicker::JNativeMediaKind>>::toJSI(runtime, value->getKind()));
-    object.setProperty(runtime, PropNameIDCache::get(runtime, "camera"), JSIConverter<jni::local_ref<margelo::nitro::imagepicker::JNativeCameraDevice>>::toJSI(runtime, value->getCamera()));
+    object.setProperty(runtime, PropNameIDCache::get(runtime, "kind"), JSIConverter<jni::local_ref<margelo::nitro::mediapicker::JNativeMediaKind>>::toJSI(runtime, value->getKind()));
+    object.setProperty(runtime, PropNameIDCache::get(runtime, "camera"), JSIConverter<jni::local_ref<margelo::nitro::mediapicker::JNativeCameraDevice>>::toJSI(runtime, value->getCamera()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "maxDuration"), JSIConverter<jdouble>::toJSI(runtime, value->getMaxDuration()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "maxWidth"), JSIConverter<jdouble>::toJSI(runtime, value->getMaxWidth()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "maxHeight"), JSIConverter<jdouble>::toJSI(runtime, value->getMaxHeight()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "quality"), JSIConverter<jdouble>::toJSI(runtime, value->getQuality()));
-    object.setProperty(runtime, PropNameIDCache::get(runtime, "format"), JSIConverter<jni::local_ref<margelo::nitro::imagepicker::JNativeOutputFormat>>::toJSI(runtime, value->getFormat()));
+    object.setProperty(runtime, PropNameIDCache::get(runtime, "format"), JSIConverter<jni::local_ref<margelo::nitro::mediapicker::JNativeOutputFormat>>::toJSI(runtime, value->getFormat()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "includeExif"), JSIConverter<jboolean>::toJSI(runtime, value->getIncludeExif()));
     return object;
   }
 
-  bool JSIConverter<jni::local_ref<margelo::nitro::imagepicker::JNativeCaptureOptions>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<jni::local_ref<margelo::nitro::mediapicker::JNativeCaptureOptions>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isObject()) return false;
     auto object = value.getObject(runtime);
     if (!isPlainObject(runtime, object)) return false;
-    return JSIConverter<jni::local_ref<margelo::nitro::imagepicker::JNativeMediaKind>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "kind"))) && JSIConverter<jni::local_ref<margelo::nitro::imagepicker::JNativeCameraDevice>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "camera"))) && JSIConverter<jdouble>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "maxDuration"))) && JSIConverter<jdouble>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "maxWidth"))) && JSIConverter<jdouble>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "maxHeight"))) && JSIConverter<jdouble>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "quality"))) && JSIConverter<jni::local_ref<margelo::nitro::imagepicker::JNativeOutputFormat>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "format"))) && JSIConverter<jboolean>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "includeExif")));
+    return JSIConverter<jni::local_ref<margelo::nitro::mediapicker::JNativeMediaKind>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "kind"))) && JSIConverter<jni::local_ref<margelo::nitro::mediapicker::JNativeCameraDevice>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "camera"))) && JSIConverter<jdouble>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "maxDuration"))) && JSIConverter<jdouble>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "maxWidth"))) && JSIConverter<jdouble>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "maxHeight"))) && JSIConverter<jdouble>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "quality"))) && JSIConverter<jni::local_ref<margelo::nitro::mediapicker::JNativeOutputFormat>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "format"))) && JSIConverter<jboolean>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "includeExif")));
   }
 
 } // namespace margelo::nitro

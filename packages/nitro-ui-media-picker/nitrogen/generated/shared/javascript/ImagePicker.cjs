@@ -12,7 +12,7 @@ let hybridClass
 module.exports = {
   get ImagePicker() {
     if (hybridClass === undefined) {
-      hybridClass = NitroModules.getHybridClass('imagepicker.ImagePicker')
+      hybridClass = NitroModules.getHybridClass('mediapicker.ImagePicker')
     }
     return hybridClass
   },

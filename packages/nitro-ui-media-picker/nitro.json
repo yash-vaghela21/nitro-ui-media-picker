@@ -2,16 +2,16 @@
   "$schema": "https://nitro.margelo.com/nitro.schema.json",
   "environment": "bare",
   "cxxNamespace": [
-    "imagepicker"
+    "mediapicker"
   ],
   "apple": {
-    "moduleName": "NitroImagePicker"
+    "moduleName": "NitroMediaPicker"
   },
   "android": {
     "namespace": [
-      "imagepicker"
+      "mediapicker"
     ],
-    "cxxLibName": "NitroImagePicker"
+    "cxxLibName": "NitroMediaPicker"
   },
   "ignorePaths": [
     "**/node_modules",

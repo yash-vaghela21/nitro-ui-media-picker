@@ -8,13 +8,13 @@
 public import NitroModules
 internal import CxxStdlib
 public import Dispatch
-internal import NitroImagePickerAppleCxx
+internal import NitroMediaPickerAppleCxx
 
-public typealias Promise_void = margelo.nitro.imagepicker.swift_bridge.Promise_void
+public typealias Promise_void = margelo.nitro.mediapicker.swift_bridge.Promise_void
 
 extension Promise_void {
   public typealias T = Void
-  private typealias bridge = margelo.nitro.imagepicker.swift_bridge
+  private typealias bridge = margelo.nitro.mediapicker.swift_bridge
 
   public func __nitroResolve(result: ()) {
     resolve()

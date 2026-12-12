@@ -5,22 +5,22 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <NitroImagePicker/private/JNativeOutputFormat.hpp>
+#include <NitroMediaPicker/private/JNativeOutputFormat.hpp>
 #include <NitroModules/NitroHash.hpp>
 #include <NitroModules/NumberUtils.hpp>
 #include <NitroModules/JSIString.hpp>
 
 namespace margelo::nitro {
 
-  jni::local_ref<margelo::nitro::imagepicker::JNativeOutputFormat> JSIConverter<jni::local_ref<margelo::nitro::imagepicker::JNativeOutputFormat>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
-    return margelo::nitro::imagepicker::JNativeOutputFormat::fromValue(valueFromJSI(runtime, value));
+  jni::local_ref<margelo::nitro::mediapicker::JNativeOutputFormat> JSIConverter<jni::local_ref<margelo::nitro::mediapicker::JNativeOutputFormat>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+    return margelo::nitro::mediapicker::JNativeOutputFormat::fromValue(valueFromJSI(runtime, value));
   }
 
-  jni::alias_ref<margelo::nitro::imagepicker::JNativeOutputFormat> JSIConverter<jni::alias_ref<margelo::nitro::imagepicker::JNativeOutputFormat>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
-    return margelo::nitro::imagepicker::JNativeOutputFormat::borrowedFromValue(valueFromJSI(runtime, value));
+  jni::alias_ref<margelo::nitro::mediapicker::JNativeOutputFormat> JSIConverter<jni::alias_ref<margelo::nitro::mediapicker::JNativeOutputFormat>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+    return margelo::nitro::mediapicker::JNativeOutputFormat::borrowedFromValue(valueFromJSI(runtime, value));
   }
 
-  int32_t JSIConverter<jni::local_ref<margelo::nitro::imagepicker::JNativeOutputFormat>>::valueFromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  int32_t JSIConverter<jni::local_ref<margelo::nitro::mediapicker::JNativeOutputFormat>>::valueFromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     const auto string = value.asString(runtime).utf8(runtime);
     switch (hashString(string)) {
       case hashString("original"): return 0;
@@ -32,7 +32,7 @@ namespace margelo::nitro {
     }
   }
 
-  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::imagepicker::JNativeOutputFormat>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::imagepicker::JNativeOutputFormat> value) {
+  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::mediapicker::JNativeOutputFormat>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::mediapicker::JNativeOutputFormat> value) {
     switch (value->value()) {
       case 0: return createJSIString<"original">(runtime);
       case 1: return createJSIString<"jpeg">(runtime);
@@ -43,7 +43,7 @@ namespace margelo::nitro {
     }
   }
 
-  bool JSIConverter<jni::local_ref<margelo::nitro::imagepicker::JNativeOutputFormat>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<jni::local_ref<margelo::nitro::mediapicker::JNativeOutputFormat>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isString()) return false;
     const auto string = value.getString(runtime).utf8(runtime);
     switch (hashString(string)) {
