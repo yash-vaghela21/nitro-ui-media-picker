@@ -1,6 +1,6 @@
 {
   "name": "nitro-ui-media-picker",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Pick photos and videos, or capture them with the camera, in NitroUI apps on iOS and Android.",
   "keywords": [
     "nitro",
