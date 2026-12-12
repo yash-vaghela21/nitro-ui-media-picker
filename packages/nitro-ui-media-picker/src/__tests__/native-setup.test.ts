@@ -48,15 +48,20 @@ describe('addAndroidEntries', () => {
   })
 
   test('renames the capture provider that setup declared before 0.2.0', () => {
-    const old = addAndroidEntries(STARTER)
-      .manifest.replace(
-        'com.margelo.nitro.mediapicker.CaptureFileProvider',
-        'com.margelo.nitro.imagepicker.CaptureFileProvider'
-      )
+    const old = addAndroidEntries(STARTER).manifest.replace(
+      'com.margelo.nitro.mediapicker.CaptureFileProvider',
+      'com.margelo.nitro.imagepicker.CaptureFileProvider'
+    )
     const { manifest, changes } = addAndroidEntries(old)
-    expect(changes).toEqual(['renamed the camera capture provider to its new class'])
-    expect(manifest).not.toContain('com.margelo.nitro.imagepicker.CaptureFileProvider')
-    expect(manifest.split('com.margelo.nitro.mediapicker.CaptureFileProvider').length).toBe(2)
+    expect(changes).toEqual([
+      'renamed the camera capture provider to its new class',
+    ])
+    expect(manifest).not.toContain(
+      'com.margelo.nitro.imagepicker.CaptureFileProvider'
+    )
+    expect(
+      manifest.split('com.margelo.nitro.mediapicker.CaptureFileProvider').length
+    ).toBe(2)
     expect(addAndroidEntries(manifest).changes).toEqual([])
   })
 
@@ -70,10 +75,15 @@ describe('addAndroidEntries', () => {
       android:name="com.margelo.nitro.imagepicker.CaptureFileProvider"
       android:authorities="\${applicationId}.someone-else.capture" />
 `
-    const withOther = STARTER.replace('  </application>', `${other}  </application>`)
+    const withOther = STARTER.replace(
+      '  </application>',
+      `${other}  </application>`
+    )
     const { manifest } = addAndroidEntries(withOther)
     expect(manifest).toContain(other)
-    expect(manifest).toContain('com.margelo.nitro.mediapicker.CaptureFileProvider')
+    expect(manifest).toContain(
+      'com.margelo.nitro.mediapicker.CaptureFileProvider'
+    )
   })
 
   test('refuses a manifest without an <application> element', () => {

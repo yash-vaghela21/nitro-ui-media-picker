@@ -41,7 +41,11 @@ export function addAndroidEntries(manifest) {
   }
   // Rename only the provider that carries this package's authority, never another package's.
   next = next.replace(/<provider\b[^>]*>/g, (element) => {
-    if (!element.includes(OLD_CAPTURE_PROVIDER) || !element.includes(CAPTURE_AUTHORITY)) return element
+    if (
+      !element.includes(OLD_CAPTURE_PROVIDER) ||
+      !element.includes(CAPTURE_AUTHORITY)
+    )
+      return element
     changes.push('renamed the camera capture provider to its new class')
     return element.replace(OLD_CAPTURE_PROVIDER, CAPTURE_PROVIDER)
   })

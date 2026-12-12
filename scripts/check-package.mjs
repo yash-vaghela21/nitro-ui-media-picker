@@ -90,6 +90,7 @@ const allowedTopLevel = new Set([
   'nitro.json',
   'nitrogen',
   'package.json',
+  'skills',
   'src',
 ])
 for (const path of paths) {
@@ -108,6 +109,8 @@ for (const required of [
   'src/index.ts',
   'bin/cli.js',
   'bin/native-setup.js',
+  'bin/agent-setup.js',
+  'skills/nitro-ui-media-picker/SKILL.md',
   'nitro.json',
   'Package.swift',
   'README.md',

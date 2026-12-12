@@ -1,5 +1,11 @@
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import {
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 // @ts-expect-error The setup script is plain JavaScript without type declarations.
@@ -38,9 +44,18 @@ describe('planAgentFiles', () => {
       'AGENTS.md',
     ])
     apply(edits)
-    expect(readFileSync(join(root, '.agents/skills/nitro-ui-media-picker/SKILL.md'), 'utf8')).toBe(SKILL)
+    expect(
+      readFileSync(
+        join(root, '.agents/skills/nitro-ui-media-picker/SKILL.md'),
+        'utf8'
+      )
+    ).toBe(SKILL)
     const agents = readFileSync(join(root, 'AGENTS.md'), 'utf8')
-    expect(agents.startsWith('# App\n\nUse the nitro-ui skill.\n\nFor photo, video and camera picking')).toBe(true)
+    expect(
+      agents.startsWith(
+        '# App\n\nUse the nitro-ui skill.\n\nFor photo, video and camera picking'
+      )
+    ).toBe(true)
   })
 
   test('changes nothing on a second run', () => {
@@ -52,7 +67,10 @@ describe('planAgentFiles', () => {
   test('replaces a skill copy from another version', () => {
     apply(planAgentFiles(root, 'old skill'))
     const edits: Edit[] = planAgentFiles(root, SKILL)
-    expect(edits.map((edit) => edit.changes[0])).toEqual(['updated the agent skill', 'updated the agent skill'])
+    expect(edits.map((edit) => edit.changes[0])).toEqual([
+      'updated the agent skill',
+      'updated the agent skill',
+    ])
   })
 
   test('does not create AGENTS.md when the app has none', () => {

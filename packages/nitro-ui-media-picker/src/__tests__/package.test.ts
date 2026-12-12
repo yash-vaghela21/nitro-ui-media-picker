@@ -24,10 +24,27 @@ describe('package manifest', () => {
     expect(nitro.android.cxxLibName).toBe('NitroMediaPicker')
     expect(nitro.cxxNamespace).toEqual(['mediapicker'])
     expect(nitro.android.namespace).toEqual(['mediapicker'])
-    expect(readFileSync(join(root, 'Package.swift'), 'utf8')).toContain('let name = "NitroMediaPicker"')
-    expect(existsSync(join(root, 'android/src/main/java/com/margelo/nitro/mediapicker'))).toBe(true)
-    expect(manifest.nitroUI.android.activityInitializer.startsWith('com.margelo.nitro.mediapicker.')).toBe(true)
+    expect(readFileSync(join(root, 'Package.swift'), 'utf8')).toContain(
+      'let name = "NitroMediaPicker"'
+    )
+    expect(
+      existsSync(
+        join(root, 'android/src/main/java/com/margelo/nitro/mediapicker')
+      )
+    ).toBe(true)
+    expect(
+      manifest.nitroUI.android.activityInitializer.startsWith(
+        'com.margelo.nitro.mediapicker.'
+      )
+    ).toBe(true)
     // Manifests written by setup before the rename still name this class; Android crashes on launch without it.
-    expect(existsSync(join(root, 'android/src/main/java/com/margelo/nitro/imagepicker/CaptureFileProvider.kt'))).toBe(true)
+    expect(
+      existsSync(
+        join(
+          root,
+          'android/src/main/java/com/margelo/nitro/imagepicker/CaptureFileProvider.kt'
+        )
+      )
+    ).toBe(true)
   })
 })

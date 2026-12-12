@@ -25,7 +25,11 @@ export function planAgentFiles(root, skill) {
     edits.push({
       path,
       contents: skill,
-      changes: [current === undefined ? 'added the agent skill' : 'updated the agent skill'],
+      changes: [
+        current === undefined
+          ? 'added the agent skill'
+          : 'updated the agent skill',
+      ],
     })
   }
   const agentsPath = join(root, 'AGENTS.md')

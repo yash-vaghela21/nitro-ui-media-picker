@@ -1,5 +1,11 @@
 #!/usr/bin/env node
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  writeFileSync,
+} from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { planAgentFiles } from './agent-setup.js'
@@ -60,7 +66,8 @@ function run(argv) {
     return 1
   }
   const nativeEdits = new Set(edits)
-  if (agents) edits.push(...planAgentFiles(root, readFileSync(SKILL_PATH, 'utf8')))
+  if (agents)
+    edits.push(...planAgentFiles(root, readFileSync(SKILL_PATH, 'utf8')))
   const pending = edits.filter((edit) => edit.changes.length > 0)
   if (pending.length === 0) {
     console.log('nitro-ui-media-picker: the app is set up.')
